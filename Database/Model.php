@@ -479,6 +479,7 @@
             $q="select * from $table where 1=1";
             foreach($where as $k=>$v)
             {
+                $v=$con->real_escape_string($v);
                 $q.=" and $k='$v'";
             }
             //$q=$q." and c_id IN ('$c')";
